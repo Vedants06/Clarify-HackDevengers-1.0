@@ -72,6 +72,11 @@ export const translations = {
     copied: 'Copied!',
     downloadLetter: 'Download as Text',
     letterDisclaimer: 'This is an AI-generated draft. Please review and modify as needed before submitting.',
+
+    orTakePhoto: 'Or take a photo of a paper notice',
+    uploadImage: 'Upload Image / Take Photo',
+    acceptedFormats: 'Accepts PDF, JPG, PNG',
+    processingImage: 'Reading image...',
     
     // Footer
     footer: 'Built for Indian citizens who deserve to understand their own documents',
@@ -152,6 +157,11 @@ export const translations = {
     copied: 'कॉपी हो गया!',
     downloadLetter: 'टेक्स्ट डाउनलोड करें',
     letterDisclaimer: 'यह AI द्वारा बनाया गया ड्राफ्ट है। कृपया जमा करने से पहले जांच लें।',
+
+    orTakePhoto: 'या कागज़ी नोटिस की फोटो लें',
+    uploadImage: 'फोटो अपलोड करें',
+    acceptedFormats: 'PDF, JPG, PNG स्वीकार्य',
+    processingImage: 'इमेज पढ़ रहे हैं...',
     
     // Footer
     footer: 'भारतीय नागरिकों के लिए बनाया गया जो अपने दस्तावेज़ समझने के हकदार हैं',

@@ -45,22 +45,22 @@ interface Analysis {
   warnings: string[];
 }
 
-function RiskGauge({ urgency, deadline, amounts }: { 
-  urgency: string; 
-  deadline: string; 
-  amounts: { amount: string; purpose: string }[] 
+function RiskGauge({ urgency, deadline, amounts }: {
+  urgency: string;
+  deadline: string;
+  amounts: { amount: string; purpose: string }[]
 }) {
   const riskLevel = urgency === 'URGENT' ? 95 : urgency === 'HIGH' ? 75 : urgency === 'MEDIUM' ? 45 : 20;
   const riskColor = urgency === 'URGENT' ? '#dc2626' : urgency === 'HIGH' ? '#ea580c' : urgency === 'MEDIUM' ? '#ca8a04' : '#16a34a';
-  
+
   const totalAmount = amounts?.reduce((sum, a) => {
     const num = parseFloat(a.amount.replace(/[^\d.]/g, ''));
     return sum + (isNaN(num) ? 0 : num);
   }, 0) || 0;
 
-  const formattedAmount = totalAmount > 0 
-    ? totalAmount >= 100000 
-      ? `₹${(totalAmount / 100000).toFixed(1)}L` 
+  const formattedAmount = totalAmount > 0
+    ? totalAmount >= 100000
+      ? `₹${(totalAmount / 100000).toFixed(1)}L`
       : `₹${totalAmount.toLocaleString('en-IN')}`
     : null;
 
@@ -72,10 +72,10 @@ function RiskGauge({ urgency, deadline, amounts }: {
           <div className="relative w-24 h-24 mx-auto mb-3">
             <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="40" stroke="#e2e8f0" strokeWidth="8" fill="none" />
-              <circle 
-                cx="50" cy="50" r="40" 
-                stroke={riskColor} 
-                strokeWidth="8" 
+              <circle
+                cx="50" cy="50" r="40"
+                stroke={riskColor}
+                strokeWidth="8"
                 fill="none"
                 strokeDasharray={`${riskLevel * 2.51} 251`}
                 strokeLinecap="round"
@@ -195,6 +195,62 @@ export default function Home() {
     }
   };
 
+  const handleFileOrImage = async (file: File) => {
+    if (file.type === 'application/pdf') {
+      await handleFile(file);
+      return;
+    }
+
+    // Handle image
+    if (file.type.startsWith('image/')) {
+      try {
+        setUploading(true);
+        setError(null);
+        setAnalysis(null);
+        setChatMessages([]);
+        setLetter(null);
+        setLoadingStep(1);
+        setFileName(file.name);
+
+        // Convert image to base64
+        const reader = new FileReader();
+        const base64 = await new Promise<string>((resolve, reject) => {
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        setLoadingStep(2);
+
+        const res = await fetch('/api/analyze-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64: base64, language: lang }),
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          setError(data.error || 'Failed to analyze image');
+          return;
+        }
+
+        setDocumentText(data.extractedText || '');
+        setAnalysis(data.analysis);
+        setLoadingStep(3);
+      } catch (err) {
+        console.error(err);
+        setError('Failed to process image. Please try again.');
+      } finally {
+        setUploading(false);
+        setLoadingStep(0);
+      }
+      return;
+    }
+
+    setError('Please upload a PDF or image file (JPG, PNG)');
+  };
+
   const handleSample = async () => {
     try {
       const res = await fetch('/sample-notice.pdf');
@@ -210,7 +266,7 @@ export default function Home() {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     const file = e.dataTransfer.files[0];
-    if (file) handleFile(file);
+    if (file) handleFileOrImage(file);
   };
 
   const urgencyColors: Record<string, string> = {
@@ -251,7 +307,7 @@ export default function Home() {
     }
   };
 
-    const handleGenerateLetter = async () => {
+  const handleGenerateLetter = async () => {
     if (!analysis || !documentText) return;
     setLetterLoading(true);
     setLetter(null);
@@ -359,8 +415,9 @@ export default function Home() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pdf"
-                  onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
+                  accept=".pdf,.jpg,.jpeg,.png"
+                  capture="environment"
+                  onChange={(e) => e.target.files?.[0] && handleFileOrImage(e.target.files[0])}
                   className="hidden"
                 />
 
@@ -384,7 +441,8 @@ export default function Home() {
                   <>
                     <Upload className="w-12 h-12 text-blue-600 mx-auto mb-4" />
                     <p className="text-lg font-semibold text-slate-900 mb-1">{t.dropTitle}</p>
-                    <p className="text-slate-600 mb-4">{t.dropSubtitle}</p>
+                    <p className="text-slate-600 mb-1">{t.dropSubtitle}</p>
+                    <p className="text-slate-400 text-xs mb-4">{t.acceptedFormats}</p>
                     <button
                       type="button"
                       className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
@@ -506,10 +564,10 @@ export default function Home() {
           </div>
 
           {/* Risk Gauge */}
-          <RiskGauge 
-            urgency={analysis.urgencyLevel} 
-            deadline={analysis.actionRequired?.deadline || ''} 
-            amounts={analysis.amountsMentioned || []} 
+          <RiskGauge
+            urgency={analysis.urgencyLevel}
+            deadline={analysis.actionRequired?.deadline || ''}
+            amounts={analysis.amountsMentioned || []}
           />
 
           {/* Action Required */}
@@ -649,7 +707,7 @@ export default function Home() {
             </div>
           )}
 
-                    {/* Response Letter Generator */}
+          {/* Response Letter Generator */}
           {analysis.actionRequired?.hasAction && (
             <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
               <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
@@ -776,7 +834,7 @@ export default function Home() {
             </div>
           </div>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
             <button
               onClick={() => { setAnalysis(null); setError(null); setChatMessages([]); setLetter(null); }}
               className="bg-blue-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-blue-700 transition"
@@ -791,7 +849,7 @@ export default function Home() {
               className="bg-green-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-green-700 transition flex items-center gap-2"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
               </svg>
               {t.shareWhatsApp}
             </button>
