@@ -287,20 +287,19 @@ export default function Home() {
       {!analysis ? (
         <>
           {/* Hero */}
-          <section className="max-w-3xl mx-auto px-6 pt-20 md:pt-28 pb-16 text-center">
+          <section className="max-w-3xl mx-auto px-6 pt-10 md:pt-20 pb-16 text-center">
             <div className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-8">
               <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
               {t.badge}
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-stone-900 mb-5 leading-[1.1]">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-stone-900 mb-5 leading-[1.1]">
               {t.heroTitle1}
-              <br className="hidden md:block" />
               {' '}{t.heroTitle2}{' '}
               <span className="text-emerald-700">{t.heroTitle3}</span>
             </h1>
 
-            <p className="text-lg text-stone-600 mb-12 max-w-xl mx-auto leading-relaxed">
+            <p className="text-normal text-stone-600 mb-10 max-w-xl mx-auto leading-relaxed">
               {t.heroSubtitle}
             </p>
 
