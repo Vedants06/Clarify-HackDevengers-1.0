@@ -508,6 +508,23 @@ export default function Home() {
             </div>
           </section>
 
+                    {/* Stats */}
+          <section className="max-w-4xl mx-auto px-6 py-10 border-t border-slate-200">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              {[
+                { value: '12+', label: lang === 'hi' ? 'विश्लेषण बिंदु' : 'Data Points Extracted' },
+                { value: '< 5s', label: lang === 'hi' ? 'विश्लेषण समय' : 'Analysis Time' },
+                { value: '2', label: lang === 'hi' ? 'भाषाएँ' : 'Languages' },
+                { value: '₹0', label: lang === 'hi' ? 'कीमत' : 'Cost to You' },
+              ].map((stat, i) => (
+                <div key={i}>
+                  <p className="text-3xl md:text-4xl font-bold text-blue-600">{stat.value}</p>
+                  <p className="text-sm text-slate-600 mt-1">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* Features */}
           <section className="max-w-5xl mx-auto px-6 py-16 md:py-20 border-t border-slate-200">
             <div className="grid md:grid-cols-3 gap-6 md:gap-8">
