@@ -58,6 +58,7 @@ export default function Home() {
   const [documentText, setDocumentText] = useState('');
   const [showPaste, setShowPaste] = useState(false);
   const [pasteText, setPasteText] = useState('');
+  const [loadingStep, setLoadingStep] = useState(0);
 
   const t = translations[lang];
 
@@ -109,13 +110,20 @@ export default function Home() {
       setError(null);
       setAnalysis(null);
       setChatMessages([]);
+      setLoadingStep(1);
+
       const text = await extractTextFromPdf(file);
       setDocumentText(text);
+      setLoadingStep(2);
+
       await analyzeText(text, file.name);
+      setLoadingStep(3);
     } catch (err) {
       console.error(err);
       setError('Failed to read PDF. Please try another file.');
+    } finally {
       setUploading(false);
+      setLoadingStep(0);
     }
   };
 
@@ -247,8 +255,18 @@ export default function Home() {
                 {uploading ? (
                   <>
                     <Loader2 className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
-                    <p className="text-lg font-semibold text-slate-900 mb-1">{t.analyzing}</p>
-                    <p className="text-slate-600">{t.analyzingSubtitle}</p>
+                    <p className="text-lg font-semibold text-slate-900 mb-1">
+                      {loadingStep === 1 ? t.loadingStep1 : loadingStep === 2 ? t.loadingStep2 : t.loadingStep3}
+                    </p>
+                    <div className="flex justify-center gap-2 mt-4">
+                      {[1, 2, 3].map((step) => (
+                        <div
+                          key={step}
+                          className={`h-2 w-12 rounded-full transition-all ${step <= loadingStep ? 'bg-blue-600' : 'bg-slate-200'
+                            }`}
+                        />
+                      ))}
+                    </div>
                   </>
                 ) : (
                   <>
@@ -300,7 +318,7 @@ export default function Home() {
                       onChange={(e) => setPasteText(e.target.value)}
                       placeholder={t.pasteHere}
                       rows={6}
-                      className="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                      className="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none text-slate-900"
                     />
                     <button
                       onClick={() => {
@@ -546,8 +564,8 @@ export default function Home() {
                 {chatMessages.map((msg, i) => (
                   <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${msg.role === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-md'
-                        : 'bg-slate-100 text-slate-800 rounded-bl-md'
+                      ? 'bg-blue-600 text-white rounded-br-md'
+                      : 'bg-slate-100 text-slate-800 rounded-bl-md'
                       }`}>
                       {msg.text}
                     </div>

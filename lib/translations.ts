@@ -57,6 +57,10 @@ export const translations = {
     orPasteText: 'Or paste document text directly',
     pasteHere: 'Paste your document text here...',
     analyzeText: 'Analyze Text',
+
+    loadingStep1: 'Extracting text from PDF...',
+    loadingStep2: 'AI is analyzing your document...',
+    loadingStep3: 'Generating insights...',
     
     // Footer
     footer: 'Built for Indian citizens who deserve to understand their own documents',
@@ -122,6 +126,10 @@ export const translations = {
     orPasteText: 'या दस्तावेज़ का टेक्स्ट सीधे पेस्ट करें',
     pasteHere: 'अपने दस्तावेज़ का टेक्स्ट यहाँ पेस्ट करें...',
     analyzeText: 'टेक्स्ट विश्लेषण करें',
+
+    loadingStep1: 'PDF से टेक्स्ट निकाल रहे हैं...',
+    loadingStep2: 'AI आपके दस्तावेज़ का विश्लेषण कर रहा है...',
+    loadingStep3: 'जानकारी तैयार कर रहे हैं...',
     
     // Footer
     footer: 'भारतीय नागरिकों के लिए बनाया गया जो अपने दस्तावेज़ समझने के हकदार हैं',
