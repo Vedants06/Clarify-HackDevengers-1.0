@@ -43,7 +43,6 @@ export default function RiskGauge({ urgency, deadline, amounts }: {
 
         {/* Deadline */}
         <div className="flex flex-col items-center justify-center">
-          <Calendar className="w-8 h-8 text-blue-600 mb-2" />
           <p className="text-sm font-bold text-slate-900 text-center leading-tight">
             {deadline || 'No deadline'}
           </p>
@@ -52,7 +51,6 @@ export default function RiskGauge({ urgency, deadline, amounts }: {
 
         {/* Financial Exposure */}
         <div className="flex flex-col items-center justify-center">
-          <IndianRupee className="w-8 h-8 text-blue-600 mb-2" />
           <p className="text-2xl font-bold text-slate-900">
             {formattedAmount || '—'}
           </p>
