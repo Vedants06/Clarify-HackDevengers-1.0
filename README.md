@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clarify
 
-## Getting Started
+**Understand any government notice in 5 seconds.**
 
-First, run the development server:
+Upload any government document (tax notice, RTI response, court summons, municipal order) and instantly get a plain-language breakdown with action items, deadlines, and next steps — in English and Hindi.
+
+## Live Demo
+
+https://clarify-hack-devengers-1-0.vercel.app
+
+## Problem
+
+Indian citizens receive government notices they can't understand. Legal language is complex. Lawyers are expensive. Most people either ignore notices (risking penalties) or panic unnecessarily.
+
+Clarify makes government documents accessible to everyone.
+
+## What It Does
+
+- Upload any PDF government document
+- AI extracts and explains in simple language
+- Shows urgency level (LOW / MEDIUM / HIGH / URGENT)
+- Lists action items with deadlines
+- Shows amounts mentioned and important dates
+- Cites legal references
+- Suggests practical next steps
+- Full Hindi and English support (toggle between languages)
+- AI responds entirely in the selected language
+
+## How It Works
+
+1. User uploads PDF (or tries sample document)
+2. PDF text extracted client-side using pdf.js
+3. Text sent to Groq API (Llama 3.3 70B)
+4. AI returns structured JSON analysis
+5. Beautiful result page displays everything clearly
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **AI:** Groq API (Llama 3.3 70B Versatile)
+- **PDF Parsing:** pdfjs-dist (client-side)
+- **Icons:** Lucide React
+- **Deployment:** Vercel
+
+## Features
+
+- Drag-and-drop PDF upload
+- Client-side PDF text extraction (no server upload needed)
+- Structured AI analysis with 12+ data fields
+- Urgency level detection
+- Action items with deadlines and consequences
+- Amount and date extraction
+- Legal reference identification
+- Full Hindi/English language toggle
+- Sample document for quick testing
+- Mobile responsive
+- Fast response (~3-5 seconds via Groq)
+
+## Run Locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+git clone https://github.com/Vedants06/Clarify-HackDevengers-1.0.git
+cd clarify
+npm install

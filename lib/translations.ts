@@ -41,6 +41,18 @@ export const translations = {
     analyzeAnotherBtn: 'Analyze Another Document',
     issuedBy: 'Issued by',
     inHindi: 'हिंदी में',
+
+    // Chat
+    askQuestion: 'Ask a question about this document',
+    askPlaceholder: 'e.g., "What happens if I miss the deadline?"',
+    askButton: 'Ask',
+    asking: 'Thinking...',
+    chatTitle: 'Ask About This Document',
+    suggestedQuestions: 'Suggested questions:',
+    sq1: 'What happens if I ignore this notice?',
+    sq2: 'How much time do I have to respond?',
+    sq3: 'Do I need a lawyer for this?',
+    sq4: 'What documents do I need to prepare?',
     
     // Footer
     footer: 'Built for Indian citizens who deserve to understand their own documents',
@@ -90,6 +102,18 @@ export const translations = {
     analyzeAnotherBtn: 'दूसरा दस्तावेज़ विश्लेषण करें',
     issuedBy: 'जारीकर्ता',
     inHindi: 'In English',
+
+    // Chat
+    askQuestion: 'इस दस्तावेज़ के बारे में सवाल पूछें',
+    askPlaceholder: 'जैसे: "अगर मैं समय सीमा चूक जाऊं तो क्या होगा?"',
+    askButton: 'पूछें',
+    asking: 'सोच रहा हूँ...',
+    chatTitle: 'इस दस्तावेज़ के बारे में पूछें',
+    suggestedQuestions: 'सुझाए गए सवाल:',
+    sq1: 'अगर मैं इस नोटिस को अनदेखा करूं तो क्या होगा?',
+    sq2: 'जवाब देने के लिए कितना समय है?',
+    sq3: 'क्या मुझे वकील की जरूरत है?',
+    sq4: 'मुझे कौन से दस्तावेज़ तैयार करने होंगे?',
     
     // Footer
     footer: 'भारतीय नागरिकों के लिए बनाया गया जो अपने दस्तावेज़ समझने के हकदार हैं',

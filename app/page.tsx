@@ -52,6 +52,10 @@ export default function Home() {
   const [fileName, setFileName] = useState<string>('');
   const [lang, setLang] = useState<Language>('en');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [chatMessages, setChatMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([]);
+  const [chatInput, setChatInput] = useState('');
+  const [chatLoading, setChatLoading] = useState(false);
+  const [documentText, setDocumentText] = useState('');
 
   const t = translations[lang];
 
@@ -102,7 +106,9 @@ export default function Home() {
       setUploading(true);
       setError(null);
       setAnalysis(null);
+      setChatMessages([]);
       const text = await extractTextFromPdf(file);
+      setDocumentText(text);
       await analyzeText(text, file.name);
     } catch (err) {
       console.error(err);
@@ -134,6 +140,37 @@ export default function Home() {
     HIGH: 'bg-orange-100 text-orange-900 border-orange-300',
     MEDIUM: 'bg-yellow-100 text-yellow-900 border-yellow-300',
     LOW: 'bg-green-100 text-green-900 border-green-300',
+  };
+
+    const handleChat = async (question?: string) => {
+    const q = question || chatInput.trim();
+    if (!q || !documentText) return;
+
+    setChatInput('');
+    setChatMessages(prev => [...prev, { role: 'user', text: q }]);
+    setChatLoading(true);
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q, documentText, language: lang }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setChatMessages(prev => [...prev, { role: 'ai', text: 'Sorry, could not answer that.' }]);
+        return;
+      }
+
+      setChatMessages(prev => [...prev, { role: 'ai', text: data.answer }]);
+    } catch (err) {
+      console.error(err);
+      setChatMessages(prev => [...prev, { role: 'ai', text: 'Something went wrong.' }]);
+    } finally {
+      setChatLoading(false);
+    }
   };
 
   return (
@@ -192,11 +229,10 @@ export default function Home() {
                 onClick={() => !uploading && fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className={`border-2 border-dashed rounded-2xl p-10 md:p-16 transition cursor-pointer ${
-                  uploading
+                className={`border-2 border-dashed rounded-2xl p-10 md:p-16 transition cursor-pointer ${uploading
                     ? 'border-blue-500 bg-blue-50'
                     : 'border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50'
-                }`}
+                  }`}
               >
                 <input
                   ref={fileInputRef}
@@ -279,9 +315,8 @@ export default function Home() {
           {/* Document header */}
           <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className={`px-3 py-1.5 rounded-full text-sm font-bold border ${
-                urgencyColors[analysis.urgencyLevel] || urgencyColors.LOW
-              }`}>
+              <span className={`px-3 py-1.5 rounded-full text-sm font-bold border ${urgencyColors[analysis.urgencyLevel] || urgencyColors.LOW
+                }`}>
                 {analysis.urgencyLevel}
               </span>
               <span className="text-sm text-slate-600 font-medium">{fileName}</span>
@@ -439,6 +474,80 @@ export default function Home() {
               </ul>
             </div>
           )}
+
+                    {/* Chat with Document */}
+          <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
+            <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              {t.chatTitle}
+            </h3>
+
+            {/* Suggested questions */}
+            {chatMessages.length === 0 && (
+              <div className="mb-4">
+                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">{t.suggestedQuestions}</p>
+                <div className="flex flex-wrap gap-2">
+                  {[t.sq1, t.sq2, t.sq3, t.sq4].map((q, i) => (
+                    <button
+                      key={i}
+                      onClick={() => handleChat(q)}
+                      disabled={chatLoading}
+                      className="text-sm bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 px-3 py-2 rounded-lg transition text-left"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Chat messages */}
+            {chatMessages.length > 0 && (
+              <div className="space-y-3 mb-4 max-h-80 overflow-y-auto">
+                {chatMessages.map((msg, i) => (
+                  <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+                      msg.role === 'user'
+                        ? 'bg-blue-600 text-white rounded-br-md'
+                        : 'bg-slate-100 text-slate-800 rounded-bl-md'
+                    }`}>
+                      {msg.text}
+                    </div>
+                  </div>
+                ))}
+                {chatLoading && (
+                  <div className="flex justify-start">
+                    <div className="bg-slate-100 text-slate-600 px-4 py-3 rounded-2xl rounded-bl-md text-sm flex items-center gap-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {t.asking}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Input */}
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={chatInput}
+                onChange={(e) => setChatInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && !chatLoading && handleChat()}
+                placeholder={t.askPlaceholder}
+                disabled={chatLoading}
+                className="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+              />
+              <button
+                onClick={() => handleChat()}
+                disabled={chatLoading || !chatInput.trim()}
+                className="bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:bg-slate-300 disabled:cursor-not-allowed text-sm"
+              >
+                {t.askButton}
+              </button>
+            </div>
+          </div>
 
           <div className="text-center mt-8">
             <button
