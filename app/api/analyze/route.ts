@@ -3,55 +3,61 @@ import Groq from 'groq-sdk';
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
-const ANALYSIS_PROMPT = `You are a legal assistant helping ordinary Indian citizens understand government documents.
+function getPrompt(language: string): string {
+  const isHindi = language === 'hi';
+  
+  const responseLanguage = isHindi 
+    ? 'Respond ENTIRELY in Hindi (Devanagari script). All fields including keyPoints, suggestedNextSteps, warnings, description — everything must be in Hindi. Only keep amounts, dates, and legal section numbers in English/numerals.'
+    : 'Respond in English. Include a Hindi translation in the summaryHindi field only.';
+
+  return `You are a legal assistant helping ordinary Indian citizens understand government documents.
+
+${responseLanguage}
 
 Analyze the document below and return a JSON response with this EXACT structure:
 
 {
-  "documentType": "What type of document (e.g., Income Tax Notice, RTI Response, Court Summons, Property Notice, Municipal Order)",
-  "issuedBy": "Which department or authority issued this",
-  "date": "Date mentioned on the document, or 'Not specified'",
-  "summary": "2-3 sentence plain English explanation that a non-legal person can understand",
-  "summaryHindi": "Same summary translated to Hindi (Devanagari script)",
+  "documentType": "${isHindi ? 'दस्तावेज़ का प्रकार (जैसे: आयकर नोटिस, RTI जवाब)' : 'What type of document'}",
+  "issuedBy": "${isHindi ? 'किस विभाग ने जारी किया' : 'Which department or authority issued this'}",
+  "date": "Date mentioned on the document, or '${isHindi ? 'निर्दिष्ट नहीं' : 'Not specified'}'",
+  "summary": "${isHindi ? '2-3 वाक्यों में सरल हिंदी में समझाएँ' : '2-3 sentence plain English explanation'}",
+  "summaryHindi": "${isHindi ? 'Same summary in English for reference' : 'Same summary translated to Hindi (Devanagari script)'}",
   "urgencyLevel": "LOW or MEDIUM or HIGH or URGENT",
   "keyPoints": [
-    "Important point 1 in simple language",
-    "Important point 2 in simple language",
-    "Important point 3 in simple language"
+    "${isHindi ? 'सरल हिंदी में महत्वपूर्ण बिंदु 1' : 'Important point 1 in simple language'}",
+    "${isHindi ? 'सरल हिंदी में महत्वपूर्ण बिंदु 2' : 'Important point 2 in simple language'}"
   ],
   "actionRequired": {
     "hasAction": true,
-    "description": "What the recipient needs to do, in simple steps",
-    "deadline": "Specific deadline if mentioned, or 'No deadline specified'",
-    "consequenceOfNoAction": "What happens if this is ignored"
+    "description": "${isHindi ? 'क्या करना है, सरल कदमों में बताएँ' : 'What the recipient needs to do, in simple steps'}",
+    "deadline": "${isHindi ? 'समय सीमा' : 'Specific deadline if mentioned'}",
+    "consequenceOfNoAction": "${isHindi ? 'अनदेखा करने पर क्या होगा' : 'What happens if this is ignored'}"
   },
   "importantDates": [
-    { "date": "DD/MM/YYYY or description", "event": "What this date means" }
+    { "date": "DD/MM/YYYY", "event": "${isHindi ? 'इस तिथि का अर्थ' : 'What this date means'}" }
   ],
   "amountsMentioned": [
-    { "amount": "Rs. X,XXX", "purpose": "What this amount is for" }
+    { "amount": "Rs. X,XXX", "purpose": "${isHindi ? 'यह राशि किसलिए है' : 'What this amount is for'}" }
   ],
   "legalReferences": [
-    "Any laws, sections, or acts mentioned (e.g., Section 143(1) of Income Tax Act)"
+    "Section numbers and act names (keep in English)"
   ],
-  "whereToRespond": "Office address or website where response should be sent",
+  "whereToRespond": "${isHindi ? 'जवाब कहाँ भेजें' : 'Office address or website'}",
   "suggestedNextSteps": [
-    "Step 1: Practical action to take",
-    "Step 2: Next action",
-    "Step 3: Follow up action"
+    "${isHindi ? 'कदम 1: व्यावहारिक सलाह' : 'Step 1: Practical action'}",
+    "${isHindi ? 'कदम 2: अगला कदम' : 'Step 2: Next action'}"
   ],
   "warnings": [
-    "Any red flags or things to be careful about"
+    "${isHindi ? 'सावधानी की बातें' : 'Things to be careful about'}"
   ]
 }
 
 IMPORTANT RULES:
-- Write in simple language a 10th grader can understand
+- ${isHindi ? 'सब कुछ हिंदी (देवनागरी) में लिखें, केवल संख्या और कानूनी धारा अंग्रेज़ी में रखें' : 'Write in simple language a 10th grader can understand'}
 - Do NOT invent information not present in the document
-- If a field doesn't apply, use null or empty array []
-- Hindi summary must be in Devanagari script
+- If a field doesnt apply, use null or empty array []
 - Be accurate with dates, amounts, and legal references
-- urgencyLevel should be URGENT if there's a close deadline or legal consequence
+- urgencyLevel should be URGENT if there is a close deadline or legal consequence
 
 Document text:
 """
@@ -59,11 +65,12 @@ DOCUMENT_TEXT_HERE
 """
 
 Return ONLY valid JSON. No explanation before or after.`;
+}
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { text } = body;
+    const { text, language = 'en' } = body;
 
     if (!text || text.length < 50) {
       return NextResponse.json(
@@ -72,9 +79,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Truncate to avoid token limits (keep first 6000 chars)
     const truncatedText = text.slice(0, 6000);
-    const prompt = ANALYSIS_PROMPT.replace('DOCUMENT_TEXT_HERE', truncatedText);
+    const prompt = getPrompt(language).replace('DOCUMENT_TEXT_HERE', truncatedText);
 
     const completion = await groq.chat.completions.create({
       model: 'llama-3.3-70b-versatile',
