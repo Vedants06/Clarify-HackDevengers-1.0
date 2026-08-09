@@ -2,7 +2,7 @@
 
 **Understand any government notice in 5 seconds.**
 
-Clarify is an AI-powered legal document assistant built for Indian citizens. Upload any government notice — or snap a photo of a paper document — and instantly get a plain-language breakdown with urgency detection, action items, deadlines, a ready-to-submit response letter, and interactive Q&A. Works in both English and Hindi.
+Clarify is an AI-powered legal document assistant built for Indian citizens. Upload any government notice or snap a photo of a paper document and instantly get a plain-language breakdown with urgency detection, action items, deadlines, a ready-to-submit response letter, and interactive Q&A. Works in both English and Hindi.
 
 ## Live Demo
 
@@ -20,7 +20,7 @@ This hits hardest for:
 
 ## The Solution
 
-Clarify turns any government document into a clear, structured, actionable breakdown that anyone can understand — in the language they're comfortable with.
+Clarify turns any government document into a clear, structured, actionable breakdown that anyone can understand in the language they're comfortable with.
 
 **Upload a notice. Understand it in 5 seconds. Respond with confidence.**
 
@@ -73,20 +73,6 @@ Clarify turns any government document into a clear, structured, actionable break
 | Multi-Step Progress | Visual loading indicator showing extraction, analysis, and generation stages |
 | Mobile Responsive | Fully functional on phones and tablets |
 
-## Why Clarify vs. a Generic Chatbot
-
-| | Generic AI Chatbot | Clarify |
-|---|---------|---------|
-| Output format | Unstructured text blob | 12+ structured fields with visual hierarchy |
-| Urgency detection | User must ask | Automatic with visual risk gauge |
-| Risk assessment | No | Circular gauge + financial exposure + deadline |
-| Response letter | User must prompt correctly | One-click generation |
-| Camera support | No | Scan paper notices with phone |
-| Indian legal focus | Generic global knowledge | Optimized for Income Tax Act, RTI Act, CPC, municipal orders |
-| Language support | Per-message basis | App-wide toggle — entire UI switches |
-| Technical skill needed | Prompt engineering required | Zero — just upload |
-| Paper documents | Not supported | Camera scan on mobile |
-
 ## How It Works
 
 ```
@@ -119,7 +105,7 @@ STEP 4: Interactive Features
   → User downloads response letter
 
 STEP 5: Output
-  Structured, visual, actionable — in the user's chosen language
+  Structured, visual, actionable in the user's chosen language
 ```
 
 ## AI Architecture
@@ -164,21 +150,6 @@ All pipelines use custom prompt templates optimized for Indian government docume
 - Environmental clearance documents
 - Education/university communications
 - Any government PDF or paper notice
-
-## Run Locally
-
-```bash
-git clone https://github.com/Vedants06/Clarify-HackDevengers-1.0.git
-cd Clarify-HackDevengers-1.0
-npm install
-```
-
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000
 
 ## Project Structure
 
@@ -252,4 +223,4 @@ Understanding a notice is step one. Knowing how to respond is what citizens actu
 
 ## Built At
 
-Hack Devengers 1.0 — August 2026
+Hack Devengers 1.0 - August 2026
