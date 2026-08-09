@@ -53,6 +53,10 @@ export const translations = {
     sq2: 'How much time do I have to respond?',
     sq3: 'Do I need a lawyer for this?',
     sq4: 'What documents do I need to prepare?',
+
+    orPasteText: 'Or paste document text directly',
+    pasteHere: 'Paste your document text here...',
+    analyzeText: 'Analyze Text',
     
     // Footer
     footer: 'Built for Indian citizens who deserve to understand their own documents',
@@ -114,6 +118,10 @@ export const translations = {
     sq2: 'जवाब देने के लिए कितना समय है?',
     sq3: 'क्या मुझे वकील की जरूरत है?',
     sq4: 'मुझे कौन से दस्तावेज़ तैयार करने होंगे?',
+
+    orPasteText: 'या दस्तावेज़ का टेक्स्ट सीधे पेस्ट करें',
+    pasteHere: 'अपने दस्तावेज़ का टेक्स्ट यहाँ पेस्ट करें...',
+    analyzeText: 'टेक्स्ट विश्लेषण करें',
     
     // Footer
     footer: 'भारतीय नागरिकों के लिए बनाया गया जो अपने दस्तावेज़ समझने के हकदार हैं',

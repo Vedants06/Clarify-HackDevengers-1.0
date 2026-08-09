@@ -56,6 +56,8 @@ export default function Home() {
   const [chatInput, setChatInput] = useState('');
   const [chatLoading, setChatLoading] = useState(false);
   const [documentText, setDocumentText] = useState('');
+  const [showPaste, setShowPaste] = useState(false);
+  const [pasteText, setPasteText] = useState('');
 
   const t = translations[lang];
 
@@ -142,7 +144,7 @@ export default function Home() {
     LOW: 'bg-green-100 text-green-900 border-green-300',
   };
 
-    const handleChat = async (question?: string) => {
+  const handleChat = async (question?: string) => {
     const q = question || chatInput.trim();
     if (!q || !documentText) return;
 
@@ -230,8 +232,8 @@ export default function Home() {
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
                 className={`border-2 border-dashed rounded-2xl p-10 md:p-16 transition cursor-pointer ${uploading
-                    ? 'border-blue-500 bg-blue-50'
-                    : 'border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50'
+                  ? 'border-blue-500 bg-blue-50'
+                  : 'border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50'
                   }`}
               >
                 <input
@@ -270,16 +272,51 @@ export default function Home() {
                 </div>
               )}
 
-              <p className="text-sm text-slate-600 mt-6">
-                {t.noDocument}{' '}
-                <button
-                  onClick={handleSample}
-                  disabled={uploading}
-                  className="text-blue-600 underline font-semibold hover:text-blue-800"
-                >
-                  {t.trySample}
-                </button>
-              </p>
+              <div className="mt-6 space-y-3">
+                <p className="text-sm text-slate-600">
+                  {t.noDocument}{' '}
+                  <button
+                    onClick={handleSample}
+                    disabled={uploading}
+                    className="text-blue-600 underline font-semibold hover:text-blue-800"
+                  >
+                    {t.trySample}
+                  </button>
+                </p>
+
+                <p className="text-sm text-slate-600">
+                  <button
+                    onClick={() => setShowPaste(!showPaste)}
+                    className="text-blue-600 underline font-semibold hover:text-blue-800"
+                  >
+                    {t.orPasteText}
+                  </button>
+                </p>
+
+                {showPaste && (
+                  <div className="max-w-2xl mx-auto mt-4">
+                    <textarea
+                      value={pasteText}
+                      onChange={(e) => setPasteText(e.target.value)}
+                      placeholder={t.pasteHere}
+                      rows={6}
+                      className="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                    />
+                    <button
+                      onClick={() => {
+                        if (pasteText.trim().length > 50) {
+                          setDocumentText(pasteText);
+                          analyzeText(pasteText, 'Pasted Text');
+                        }
+                      }}
+                      disabled={uploading || pasteText.trim().length < 50}
+                      className="mt-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition disabled:bg-slate-300 disabled:cursor-not-allowed text-sm"
+                    >
+                      {t.analyzeText}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </section>
 
@@ -475,7 +512,7 @@ export default function Home() {
             </div>
           )}
 
-                    {/* Chat with Document */}
+          {/* Chat with Document */}
           <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
             <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600">
@@ -508,11 +545,10 @@ export default function Home() {
               <div className="space-y-3 mb-4 max-h-80 overflow-y-auto">
                 {chatMessages.map((msg, i) => (
                   <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
-                      msg.role === 'user'
+                    <div className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${msg.role === 'user'
                         ? 'bg-blue-600 text-white rounded-br-md'
                         : 'bg-slate-100 text-slate-800 rounded-bl-md'
-                    }`}>
+                      }`}>
                       {msg.text}
                     </div>
                   </div>
@@ -537,7 +573,7 @@ export default function Home() {
                 onKeyDown={(e) => e.key === 'Enter' && !chatLoading && handleChat()}
                 placeholder={t.askPlaceholder}
                 disabled={chatLoading}
-                className="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                className="flex-1 border border-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 placeholder:text-gray-500 text-slate-900"
               />
               <button
                 onClick={() => handleChat()}
