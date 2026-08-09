@@ -59,6 +59,9 @@ export default function Home() {
   const [showPaste, setShowPaste] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [loadingStep, setLoadingStep] = useState(0);
+  const [letter, setLetter] = useState<string | null>(null);
+  const [letterLoading, setLetterLoading] = useState(false);
+  const [letterCopied, setLetterCopied] = useState(false);
 
   const t = translations[lang];
 
@@ -181,6 +184,50 @@ export default function Home() {
     } finally {
       setChatLoading(false);
     }
+  };
+
+    const handleGenerateLetter = async () => {
+    if (!analysis || !documentText) return;
+    setLetterLoading(true);
+    setLetter(null);
+
+    try {
+      const res = await fetch('/api/generate-response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ documentText, analysis, language: lang }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Failed to generate letter');
+        return;
+      }
+      setLetter(data.letter);
+    } catch (err) {
+      console.error(err);
+      setError('Failed to generate response letter.');
+    } finally {
+      setLetterLoading(false);
+    }
+  };
+
+  const handleCopyLetter = () => {
+    if (!letter) return;
+    navigator.clipboard.writeText(letter);
+    setLetterCopied(true);
+    setTimeout(() => setLetterCopied(false), 2000);
+  };
+
+  const handleDownloadLetter = () => {
+    if (!letter) return;
+    const blob = new Blob([letter], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `response-letter-${fileName || 'document'}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -530,6 +577,60 @@ export default function Home() {
             </div>
           )}
 
+                    {/* Response Letter Generator */}
+          {analysis.actionRequired?.hasAction && (
+            <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
+              <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-blue-600" />
+                {t.responseLetter}
+              </h3>
+              <p className="text-slate-600 text-sm mb-4">{t.responseLetterDesc}</p>
+
+              {!letter && !letterLoading && (
+                <button
+                  onClick={handleGenerateLetter}
+                  className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+                >
+                  {t.generateResponse}
+                </button>
+              )}
+
+              {letterLoading && (
+                <div className="flex items-center gap-3 text-blue-600">
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span className="font-medium">{t.generatingLetter}</span>
+                </div>
+              )}
+
+              {letter && (
+                <div>
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-4 whitespace-pre-wrap text-sm leading-relaxed text-slate-800 font-mono max-h-96 overflow-y-auto">
+                    {letter}
+                  </div>
+
+                  <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
+                    ⚠️ {t.letterDisclaimer}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      onClick={handleCopyLetter}
+                      className="bg-slate-900 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-slate-800 transition text-sm"
+                    >
+                      {letterCopied ? t.copied : t.copyLetter}
+                    </button>
+                    <button
+                      onClick={handleDownloadLetter}
+                      className="bg-white text-slate-900 border border-slate-300 px-5 py-2.5 rounded-xl font-semibold hover:bg-slate-50 transition text-sm"
+                    >
+                      {t.downloadLetter}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Chat with Document */}
           <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
             <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
@@ -605,7 +706,7 @@ export default function Home() {
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
             <button
-              onClick={() => { setAnalysis(null); setError(null); setChatMessages([]); }}
+              onClick={() => { setAnalysis(null); setError(null); setChatMessages([]); setLetter(null); }}
               className="bg-blue-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-blue-700 transition"
             >
               {t.analyzeAnotherBtn}

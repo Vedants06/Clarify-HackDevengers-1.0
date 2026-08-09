@@ -63,6 +63,15 @@ export const translations = {
     loadingStep3: 'Generating insights...',
 
     shareWhatsApp: 'Share on WhatsApp',
+
+    generateResponse: 'Generate Response Letter',
+    generatingLetter: 'Writing your response letter...',
+    responseLetter: 'Your Response Letter',
+    responseLetterDesc: 'AI-generated formal response you can submit to the authority',
+    copyLetter: 'Copy to Clipboard',
+    copied: 'Copied!',
+    downloadLetter: 'Download as Text',
+    letterDisclaimer: 'This is an AI-generated draft. Please review and modify as needed before submitting.',
     
     // Footer
     footer: 'Built for Indian citizens who deserve to understand their own documents',
@@ -134,6 +143,15 @@ export const translations = {
     loadingStep3: 'जानकारी तैयार कर रहे हैं...',
 
     shareWhatsApp: 'WhatsApp पर शेयर करें',
+
+    generateResponse: 'जवाबी पत्र बनाएं',
+    generatingLetter: 'आपका जवाबी पत्र लिखा जा रहा है...',
+    responseLetter: 'आपका जवाबी पत्र',
+    responseLetterDesc: 'AI द्वारा लिखा गया जवाबी पत्र जो आप विभाग को जमा कर सकते हैं',
+    copyLetter: 'कॉपी करें',
+    copied: 'कॉपी हो गया!',
+    downloadLetter: 'टेक्स्ट डाउनलोड करें',
+    letterDisclaimer: 'यह AI द्वारा बनाया गया ड्राफ्ट है। कृपया जमा करने से पहले जांच लें।',
     
     // Footer
     footer: 'भारतीय नागरिकों के लिए बनाया गया जो अपने दस्तावेज़ समझने के हकदार हैं',
