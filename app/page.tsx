@@ -118,14 +118,14 @@ export default function Home() {
   };
 
   const urgencyColors: Record<string, string> = {
-    URGENT: 'bg-red-100 text-red-800 border-red-200',
-    HIGH: 'bg-orange-100 text-orange-800 border-orange-200',
-    MEDIUM: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    LOW: 'bg-green-100 text-green-800 border-green-200',
+    URGENT: 'bg-red-100 text-red-900 border-red-300',
+    HIGH: 'bg-orange-100 text-orange-900 border-orange-300',
+    MEDIUM: 'bg-yellow-100 text-yellow-900 border-yellow-300',
+    LOW: 'bg-green-100 text-green-900 border-green-300',
   };
 
   return (
-    <main className="min-h-screen bg-slate-50">
+    <main className="min-h-screen bg-white">
       {/* Header */}
       <header className="border-b border-slate-200 bg-white sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -136,9 +136,9 @@ export default function Home() {
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <FileText className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold">Clarify</span>
+            <span className="text-xl font-bold text-slate-900">Clarify</span>
           </div>
-          <div className="text-sm text-slate-500">Hack Devengers 1.0</div>
+          <div className="text-sm text-slate-600 font-medium">Hack Devengers 1.0</div>
         </div>
       </header>
 
@@ -147,18 +147,18 @@ export default function Home() {
         <>
           {/* Hero */}
           <section className="max-w-4xl mx-auto px-6 pt-16 md:pt-20 pb-12 md:pb-16 text-center">
-            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-6 md:mb-8">
+            <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold mb-6 md:mb-8">
               <Zap className="w-4 h-4" />
               AI-Powered Legal Assistant
             </div>
 
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 md:mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-4 md:mb-6">
               Understand any government
               <br className="hidden md:block" />
               {' '}notice in <span className="text-blue-600">5 seconds</span>
             </h1>
 
-            <p className="text-lg md:text-xl text-slate-600 mb-8 md:mb-12 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-slate-700 mb-8 md:mb-12 max-w-2xl mx-auto leading-relaxed">
               Upload any government document. Get plain-language explanation,
               action items, deadlines, and next steps — in English and Hindi.
             </p>
@@ -169,10 +169,11 @@ export default function Home() {
                 onClick={() => !uploading && fileInputRef.current?.click()}
                 onDrop={handleDrop}
                 onDragOver={(e) => e.preventDefault()}
-                className={`border-2 border-dashed rounded-2xl p-10 md:p-16 bg-white transition cursor-pointer ${uploading
-                  ? 'border-blue-500 bg-blue-50'
-                  : 'border-slate-300 hover:border-blue-500'
-                  }`}
+                className={`border-2 border-dashed rounded-2xl p-10 md:p-16 transition cursor-pointer ${
+                  uploading
+                    ? 'border-blue-500 bg-blue-50'
+                    : 'border-slate-300 bg-slate-50 hover:border-blue-500 hover:bg-blue-50'
+                }`}
               >
                 <input
                   ref={fileInputRef}
@@ -185,17 +186,17 @@ export default function Home() {
                 {uploading ? (
                   <>
                     <Loader2 className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
-                    <p className="text-lg font-semibold mb-1">Analyzing document...</p>
-                    <p className="text-slate-500 text-sm">AI is reading your document</p>
+                    <p className="text-lg font-semibold text-slate-900 mb-1">Analyzing document...</p>
+                    <p className="text-slate-600">AI is reading your document</p>
                   </>
                 ) : (
                   <>
                     <Upload className="w-12 h-12 text-blue-600 mx-auto mb-4" />
-                    <p className="text-lg font-semibold mb-1">Drop your document here</p>
-                    <p className="text-slate-500 mb-4 text-sm">or click to upload a PDF</p>
+                    <p className="text-lg font-semibold text-slate-900 mb-1">Drop your document here</p>
+                    <p className="text-slate-600 mb-4">or click to upload a PDF</p>
                     <button
                       type="button"
-                      className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition text-sm"
+                      className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
                     >
                       Choose File
                     </button>
@@ -204,18 +205,18 @@ export default function Home() {
               </div>
 
               {error && (
-                <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center gap-2">
+                <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 font-medium flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   {error}
                 </div>
               )}
 
-              <p className="text-sm text-slate-500 mt-6">
+              <p className="text-sm text-slate-600 mt-6">
                 Don&apos;t have a document?{' '}
                 <button
                   onClick={handleSample}
                   disabled={uploading}
-                  className="text-blue-600 underline font-medium hover:text-blue-800"
+                  className="text-blue-600 underline font-semibold hover:text-blue-800"
                 >
                   Try with a sample notice
                 </button>
@@ -235,8 +236,8 @@ export default function Home() {
                   <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                     <f.icon className="w-6 h-6 text-blue-600" />
                   </div>
-                  <h3 className="text-lg font-bold mb-2">{f.title}</h3>
-                  <p className="text-slate-600 text-sm">{f.desc}</p>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{f.title}</h3>
+                  <p className="text-slate-700">{f.desc}</p>
                 </div>
               ))}
             </div>
@@ -248,7 +249,7 @@ export default function Home() {
           {/* Back button */}
           <button
             onClick={() => { setAnalysis(null); setError(null); }}
-            className="text-sm text-blue-600 hover:text-blue-800 mb-6 flex items-center gap-1"
+            className="text-sm text-blue-600 hover:text-blue-800 font-semibold mb-6 flex items-center gap-1"
           >
             ← Analyze another document
           </button>
@@ -256,48 +257,52 @@ export default function Home() {
           {/* Document header */}
           <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className={`px-3 py-1 rounded-full text-sm font-semibold border ${urgencyColors[analysis.urgencyLevel] || urgencyColors.LOW
-                }`}>
+              <span className={`px-3 py-1.5 rounded-full text-sm font-bold border ${
+                urgencyColors[analysis.urgencyLevel] || urgencyColors.LOW
+              }`}>
                 {analysis.urgencyLevel}
               </span>
-              <span className="text-sm text-slate-500">{fileName}</span>
+              <span className="text-sm text-slate-600 font-medium">{fileName}</span>
             </div>
 
             <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-2">{analysis.documentType}</h2>
-            <p className="text-slate-700 text-sm mb-6">
-              Issued by: {analysis.issuedBy}
-              {analysis.date && ` • ${analysis.date}`}
+            <p className="text-slate-700 mb-6">
+              Issued by: <span className="font-semibold">{analysis.issuedBy}</span>
+              {analysis.date && <span> &bull; {analysis.date}</span>}
             </p>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 md:p-5 mb-4">
+            {/* English Summary */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-4">
               <p className="text-base md:text-lg leading-relaxed text-slate-900">{analysis.summary}</p>
             </div>
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 md:p-5">
-              <p className="text-xs font-semibold text-blue-800 uppercase tracking-wide mb-2">हिंदी में</p>
+
+            {/* Hindi Summary */}
+            <div className="bg-blue-50 border border-blue-200 rounded-xl p-5">
+              <p className="text-xs font-bold text-blue-800 uppercase tracking-wide mb-2">हिंदी में</p>
               <p className="text-base leading-relaxed text-slate-900">{analysis.summaryHindi}</p>
             </div>
           </div>
 
           {/* Action Required */}
           {analysis.actionRequired?.hasAction && (
-            <div className="bg-white rounded-2xl shadow-sm border-l-4 border-blue-500 p-6 md:p-8 mb-4">
+            <div className="bg-white rounded-2xl shadow-sm border-l-4 border-blue-600 p-6 md:p-8 mb-4">
               <h3 className="text-lg font-bold mb-3 flex items-center gap-2 text-slate-900">
                 <Zap className="w-5 h-5 text-blue-600" />
                 Action Required
               </h3>
-              <p className="mb-3 text-slate-800">{analysis.actionRequired.description}</p>
+              <p className="mb-4 text-slate-800 leading-relaxed">{analysis.actionRequired.description}</p>
 
               <div className="grid md:grid-cols-2 gap-3">
-                <div className="bg-slate-50 rounded-xl p-3">
-                  <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Deadline</p>
-                  <p className="font-semibold text-sm flex items-center gap-1">
-                    <Calendar className="w-4 h-4" />
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wide mb-1">Deadline</p>
+                  <p className="font-bold text-slate-900 flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-blue-600" />
                     {analysis.actionRequired.deadline}
                   </p>
                 </div>
-                <div className="bg-red-50 rounded-xl p-3">
-                  <p className="text-xs text-red-500 uppercase tracking-wide mb-1">If Ignored</p>
-                  <p className="font-semibold text-sm text-red-700">
+                <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                  <p className="text-xs font-bold text-red-700 uppercase tracking-wide mb-1">If Ignored</p>
+                  <p className="font-bold text-red-800">
                     {analysis.actionRequired.consequenceOfNoAction}
                   </p>
                 </div>
@@ -308,13 +313,13 @@ export default function Home() {
           {/* Key Points */}
           {analysis.keyPoints?.length > 0 && (
             <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
-              <h3 className="text-lg font-bold mb-4">Key Points</h3>
+              <h3 className="text-lg font-bold mb-4 text-slate-900">Key Points</h3>
               <ul className="space-y-3">
                 {analysis.keyPoints.map((point, i) => (
                   <li key={i} className="flex gap-3">
-  <ChevronRight className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-  <span className="text-slate-800">{point}</span>
-</li>
+                    <ChevronRight className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
+                    <span className="text-slate-800 leading-relaxed">{point}</span>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -325,15 +330,15 @@ export default function Home() {
             <div className="grid md:grid-cols-2 gap-4 mb-4">
               {analysis.amountsMentioned?.length > 0 && (
                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                  <h3 className="text-base font-bold mb-3 flex items-center gap-2">
-                    <IndianRupee className="w-4 h-4 text-blue-600" />
+                  <h3 className="text-base font-bold mb-4 flex items-center gap-2 text-slate-900">
+                    <IndianRupee className="w-5 h-5 text-blue-600" />
                     Amounts Mentioned
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="space-y-1">
                     {analysis.amountsMentioned.map((a, i) => (
-                      <li key={i} className="flex justify-between text-sm">
-                        <span className="text-slate-600">{a.purpose}</span>
-                        <span className="font-semibold">{a.amount}</span>
+                      <li key={i} className="flex justify-between py-2 border-b border-slate-100 last:border-0">
+                        <span className="text-slate-800">{a.purpose}</span>
+                        <span className="font-bold text-slate-900">{a.amount}</span>
                       </li>
                     ))}
                   </ul>
@@ -342,15 +347,15 @@ export default function Home() {
 
               {analysis.importantDates?.length > 0 && (
                 <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                  <h3 className="text-base font-bold mb-3 flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-blue-600" />
+                  <h3 className="text-base font-bold mb-4 flex items-center gap-2 text-slate-900">
+                    <Calendar className="w-5 h-5 text-blue-600" />
                     Important Dates
                   </h3>
-                  <ul className="space-y-2">
+                  <ul className="space-y-1">
                     {analysis.importantDates.map((d, i) => (
-                      <li key={i} className="flex justify-between text-sm">
-                        <span className="text-slate-600">{d.event}</span>
-                        <span className="font-semibold">{d.date}</span>
+                      <li key={i} className="flex justify-between py-2 border-b border-slate-100 last:border-0">
+                        <span className="text-slate-800">{d.event}</span>
+                        <span className="font-bold text-slate-900">{d.date}</span>
                       </li>
                     ))}
                   </ul>
@@ -362,10 +367,10 @@ export default function Home() {
           {/* Legal References */}
           {analysis.legalReferences?.length > 0 && (
             <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mb-4">
-              <h3 className="text-base font-bold mb-3">Legal References</h3>
+              <h3 className="text-base font-bold mb-3 text-slate-900">Legal References</h3>
               <div className="flex flex-wrap gap-2">
                 {analysis.legalReferences.map((ref, i) => (
-                  <span key={i} className="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium">
+                  <span key={i} className="bg-slate-200 text-slate-900 px-3 py-1.5 rounded-full text-sm font-semibold">
                     {ref}
                   </span>
                 ))}
@@ -376,25 +381,25 @@ export default function Home() {
           {/* Where to Respond */}
           {analysis.whereToRespond && (
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-4">
-              <h3 className="text-base font-bold mb-2 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-blue-600" />
+              <h3 className="text-base font-bold mb-2 flex items-center gap-2 text-slate-900">
+                <MapPin className="w-5 h-5 text-blue-600" />
                 Where to Respond
               </h3>
-              <p className="text-sm text-slate-700">{analysis.whereToRespond}</p>
+              <p className="text-slate-800 leading-relaxed">{analysis.whereToRespond}</p>
             </div>
           )}
 
           {/* Next Steps */}
           {analysis.suggestedNextSteps?.length > 0 && (
-            <div className="bg-blue-50 rounded-2xl p-6 md:p-8 border border-blue-100 mb-4">
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 md:p-8 mb-4">
               <h3 className="text-lg font-bold mb-4 text-blue-900">What You Should Do</h3>
               <ol className="space-y-3">
                 {analysis.suggestedNextSteps.map((step, i) => (
-                  <li key={i} className="flex gap-3 text-sm">
-                    <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-xs font-bold shrink-0">
+                  <li key={i} className="flex gap-3">
+                    <span className="w-7 h-7 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold shrink-0">
                       {i + 1}
                     </span>
-                    <span className="pt-0.5">{step}</span>
+                    <span className="pt-1 text-blue-900 leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -403,15 +408,15 @@ export default function Home() {
 
           {/* Warnings */}
           {analysis.warnings?.length > 0 && (
-            <div className="bg-red-50 rounded-2xl p-6 border border-red-100 mb-4">
-              <h3 className="text-base font-bold mb-3 text-red-800 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" />
+            <div className="bg-red-50 border border-red-200 rounded-2xl p-6 mb-4">
+              <h3 className="text-base font-bold mb-3 text-red-900 flex items-center gap-2">
+                <AlertTriangle className="w-5 h-5" />
                 Warnings
               </h3>
               <ul className="space-y-2">
                 {analysis.warnings.map((w, i) => (
-                  <li key={i} className="text-sm text-red-700 flex gap-2">
-                    <span>•</span>
+                  <li key={i} className="text-red-800 flex gap-2 leading-relaxed">
+                    <span className="font-bold">•</span>
                     <span>{w}</span>
                   </li>
                 ))}
@@ -423,7 +428,7 @@ export default function Home() {
           <div className="text-center mt-8">
             <button
               onClick={() => { setAnalysis(null); setError(null); }}
-              className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition text-sm"
+              className="bg-blue-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-blue-700 transition"
             >
               Analyze Another Document
             </button>
@@ -433,8 +438,8 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white mt-8">
-        <div className="max-w-5xl mx-auto px-6 py-6 text-center text-sm text-slate-500">
-          Built for Indian citizens who deserve to understand their own documents • Hack Devengers 1.0
+        <div className="max-w-5xl mx-auto px-6 py-6 text-center text-sm text-slate-600">
+          Built for Indian citizens who deserve to understand their own documents
         </div>
       </footer>
     </main>
