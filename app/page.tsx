@@ -1,69 +1,104 @@
-import Image from "next/image";
+import { FileText, Zap, Shield, Globe } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen">
+      {/* Header */}
+      <header className="border-b border-slate-200 bg-white">
+        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+              <FileText className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xl font-bold">Clarify</span>
+          </div>
+          <div className="text-sm text-slate-500">
+            Hack Devengers 1.0
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+        <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-8">
+          <Zap className="w-4 h-4" />
+          AI-Powered Legal Assistant
+        </div>
+
+        <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6">
+          Understand any government
+          <br />
+          notice in{" "}
+          <span className="text-blue-600">5 seconds</span>
+        </h1>
+
+        <p className="text-xl text-slate-600 mb-12 max-w-2xl mx-auto">
+          Upload any government document. Get plain-language explanation, action items, deadlines, and next steps — in English and Hindi.
+        </p>
+
+        {/* Upload Zone Placeholder */}
+        <div className="max-w-2xl mx-auto">
+          <div className="border-2 border-dashed border-slate-300 rounded-2xl p-16 bg-white hover:border-blue-500 transition cursor-pointer">
+            <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <FileText className="w-8 h-8 text-blue-600" />
+            </div>
+            <p className="text-xl font-semibold mb-2">Drop your document here</p>
+            <p className="text-slate-500 mb-6">or click to upload a PDF</p>
+            <button className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+              Choose File
+            </button>
+          </div>
+
+          <p className="text-sm text-slate-500 mt-6">
+            Or{" "}
+            <button className="text-blue-600 underline font-medium hover:text-blue-800">
+              try with a sample notice
+            </button>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Features Section */}
+      <section className="max-w-5xl mx-auto px-6 py-20 border-t border-slate-200">
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Zap className="w-6 h-6 text-blue-600" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">Instant Analysis</h3>
+            <p className="text-slate-600 text-sm">
+              Get plain-language explanation in seconds, not hours
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Globe className="w-6 h-6 text-blue-600" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">Hindi + English</h3>
+            <p className="text-slate-600 text-sm">
+              Understand in the language you&apos;re comfortable with
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Shield className="w-6 h-6 text-blue-600" />
+            </div>
+            <h3 className="text-lg font-bold mb-2">Action Items</h3>
+            <p className="text-slate-600 text-sm">
+              Know exactly what to do, when, and what happens if you don&apos;t
+            </p>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="max-w-5xl mx-auto px-6 py-8 text-center text-sm text-slate-500">
+          Built with ❤️ for Indian citizens • Hack Devengers 1.0
+        </div>
+      </footer>
+    </main>
   );
 }
